@@ -60,7 +60,6 @@ setup(name='collective.quickupload',
       url='http://plone.org/products/collective.quickupload',
       license='GPL',
       packages=find_packages(exclude=['ez_setup']),
-      namespace_packages=['collective'],
       include_package_data=True,
       zip_safe=False,
       install_requires=[

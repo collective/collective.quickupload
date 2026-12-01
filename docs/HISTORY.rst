@@ -7,7 +7,8 @@ Changelog
 - Fixed reversed upload order.
   [gbastien]
 
-- Handled a missing Zope session (``REQUEST.SESSION`` is None on Plone 6).
+- Handled a missing Zope session (``REQUEST.SESSION`` is None on Plone 6),
+  pkgutil-style ``collective`` namespace so it works as a zc.buildout 5 develop egg.
   [chris-adam]
 
 2.0.0a1 (2023-02-20)

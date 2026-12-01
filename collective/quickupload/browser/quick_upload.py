@@ -188,7 +188,7 @@ class QuickUploadView(BrowserView):
     def header_upload(self):
         request = self.request
         try:
-            session = request.get('SESSION', {})
+            session = request.get('SESSION') or {}
             medialabel = session.get(
                 'mediaupload',
                 request.get('mediaupload', 'files')
@@ -442,7 +442,7 @@ class QuickUploadInit(BrowserView):
         context = aq_inner(self.context)
         request = self.request
         try:
-            session = request.get('SESSION', {})
+            session = request.get('SESSION') or {}
             mediaupload = session.get(
                 'mediaupload', request.get('mediaupload', ''))
             typeupload = session.get(

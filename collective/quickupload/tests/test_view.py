@@ -20,7 +20,7 @@ try:
 except ImportError:
     # PY3 support.
     from io import StringIO
-from zope.component import getGlobalSiteManager, getUtility
+from zope.component import getGlobalSiteManager, getMultiAdapter, getUtility
 from zope.publisher.browser import TestRequest
 import json
 import transaction
@@ -283,3 +283,17 @@ class TestCase(unittest.TestCase):
         image = portal[filename]
         self.assertEqual(image.Title(), title)
         self.assertEqual(image.Description(), description)
+
+    def test_no_session(self):
+        # Plone 6 has no session data manager: REQUEST.SESSION is None
+        portal = self.layer['portal']
+        setRoles(portal, TEST_USER_ID, ('Manager',))
+        request = self.layer['request']
+        request.set('SESSION', None)
+        request.form['typeupload'] = 'Image'
+        init = getMultiAdapter((portal, request), name='quick_upload_init')
+        init.uploader_id = 'uploader'
+        settings = init.upload_settings()
+        self.assertEqual(settings['typeupload'], 'Image')
+        view = getMultiAdapter((portal, request), name='quick_upload')
+        self.assertTrue(view.header_upload())
